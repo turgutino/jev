@@ -1,0 +1,6 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "adapter": "results/q4k/i100_s2",
+  "label": "4B bf16 intent-100 seed2 (opts<=20) default-prompt",
+  "trained": true
+}

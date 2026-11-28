@@ -1,0 +1,5 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "adapter": "results/q4j/i100",
+  "label": "4B bf16 intent-100 default-prompt"
+}

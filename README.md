@@ -11,10 +11,11 @@ Start with **[REPORT.md](REPORT.md)** (results, deviations, limitations). Everyt
 | `analysis/analyze_jevbench_run.py` | per-item JevBench analysis (accuracy, ECE, "yes" count, catch-all mass, paired test); validated against the harness `summary.json` |
 | `analysis/analyze_4b_full.py` → `results_4b.md` | Qwen3.5-4B: tables, paired tests, "yes"/catch-all, failure analysis, temperature scaling |
 | `analysis/analyze_06b.py` → `results_06b.md` | Qwen3-0.6B: tables and paired tests |
+| `analysis/analyze_4b_default.py` → `results_4b_default.md` | Qwen3.5-4B in the closest-to-paper setting (bf16, jevforge default prompt): tables and paired tests |
 | `results/server_A`, `results/server_B` | per-item outputs (`results.jsonl` for JevBench, `banking77.jsonl`), `summary.json`, `train_log.jsonl`, `run.json` of every reported run. No adapters and no training data (they are large / regenerable) |
 | `code/runners/` | thin drivers around `jevforge` (monkey-patches only, jevforge itself is untouched): `jf_max.py`, `jf_q4b.py` (4-bit loader, option cap, forced scoring mode, memory cap), prompt variants |
 | `code/schedulers/` | job queue runners used on the shared GPU servers (`scheduler_max4.py` is the last one) |
-| `code/queues/` | queue generators and queue files (`queue_q4f/g/i.json` are the final 4B queues; earlier files are superseded) |
+| `code/queues/` | queue generators and queue files (`queue_q4f/g/i.json` 4-bit/paperA 4B queues, `queue_q4j/k.json` bf16/default-prompt queues; earlier files are superseded) |
 | `code/launch/` | shell scripts used to start chains/queues |
 
 ## Re-computing the numbers
@@ -24,6 +25,7 @@ Needs Python 3 with `numpy` only.
 ```bash
 python analysis/analyze_06b.py out_06b.md     # ~1 min
 python analysis/analyze_4b_full.py out_4b.md  # ~2 min (bootstrap + cross-validation)
+python analysis/analyze_4b_default.py results/server_B out_4b_default.md   # ~1 min (the results folder comes first)
 diff out_4b.md analysis/results_4b.md         # identical
 ```
 
